@@ -1,0 +1,229 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #faf8ef;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.container {
+  width: 520px;
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  font-size: 64px;
+  color: #776e65;
+  font-weight: bold;
+}
+
+.scores {
+  display: flex;
+  gap: 10px;
+}
+
+.score-box {
+  background: #bbada0;
+  padding: 8px 20px;
+  border-radius: 6px;
+  text-align: center;
+  min-width: 80px;
+}
+
+.score-label {
+  display: block;
+  font-size: 11px;
+  color: #eee4da;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.score-value {
+  display: block;
+  font-size: 22px;
+  color: white;
+  font-weight: bold;
+}
+
+.board {
+  position: relative;
+  background: #bbada0;
+  border-radius: 8px;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.cell {
+  background: rgba(238, 228, 218, 0.35);
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  color: #776e65;
+  position: relative;
+  overflow: hidden;
+  /* Static cell size - prevents resizing */
+  width: 100%;
+  height: 100%;
+  min-width: 60px;
+  min-height: 60px;
+  aspect-ratio: 1;
+}
+
+/* Slide animation */
+.cell.slide-up {
+  animation: slideUp 0.12s ease-out;
+}
+.cell.slide-down {
+  animation: slideDown 0.12s ease-out;
+}
+.cell.slide-left {
+  animation: slideLeft 0.12s ease-out;
+}
+.cell.slide-right {
+  animation: slideRight 0.12s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0.5; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0.5; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes slideLeft {
+  from { transform: translateX(100%); opacity: 0.5; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideRight {
+  from { transform: translateX(-100%); opacity: 0.5; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Merge / pop animation */
+.cell.pop {
+  animation: pop 0.2s ease-out;
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Explosion animation for merged tiles */
+.cell.explode {
+  animation: explode 0.4s ease-out forwards;
+}
+
+@keyframes explode {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 200, 0, 0.7);
+  }
+  30% {
+    transform: scale(1.3);
+    box-shadow: 0 0 30px 15px rgba(255, 200, 0, 0.5);
+  }
+  60% {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px 10px rgba(255, 150, 0, 0.3);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 200, 0, 0);
+  }
+}
+
+/* New tile appear animation */
+.cell.new-tile {
+  animation: appear 0.2s ease-out;
+}
+
+@keyframes appear {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Empty cell stays the same size */
+.cell.empty {
+  background: rgba(238, 228, 218, 0.35);
+}
+
+.game-over-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(238, 228, 218, 0.73);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  z-index: 10;
+}
+
+.game-over-overlay h2 {
+  font-size: 48px;
+  color: #776e65;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.controls {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.controls p {
+  color: #776e65;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.btn {
+  background: #8f7a66;
+  color: #f9f6f2;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: #9f8b77;
+}
+
+.board-wrapper {
+  position: relative;
+}
